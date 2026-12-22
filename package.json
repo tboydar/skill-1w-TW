@@ -1,0 +1,9 @@
+{
+  "name": "skill-1w-tw",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun web/build.ts",
+    "serve": "bunx serve web/dist"
+  }
+}
