@@ -58,10 +58,12 @@ a{color:#0b5cad;text-decoration:none;font-weight:600} p{margin:8px 0 0;color:#44
 </style></head><body><main>
 <h1>skill-1w-TW</h1>
 <div class="sub">台灣在地化 Agent Skills：索引一萬筆有授權依據的指標，精選百級可信任、可驗收的技能。語意搜尋在瀏覽器端跑靜態向量，零伺服器。</div>
-<input id="q" placeholder="搜尋技能，例如：深度學習筆記、購物查證、授權根基" autofocus>
-<div id="list"></div>
+<input id="q" type="search" placeholder="搜尋技能，例如：深度學習筆記、購物查證、授權根基" aria-label="搜尋技能" autocomplete="off" autofocus>
+<div id="list" aria-live="polite"></div>
 <script>
 const DIM=${DIM};
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function safeUrl(u){try{const p=new URL(u);return p.protocol==="https:"||p.protocol==="http:"?p.href:"#";}catch{return "#";}}
 function embed(text){const v=new Float64Array(DIM);const t=text.toLowerCase().replace(/\\s+/g," ");const grams=[];
 for(let n=2;n<=3;n++)for(let i=0;i+n<=t.length;i++)grams.push(t.slice(i,i+n));
 for(const w of t.split(/[^a-z0-9\\u4e00-\\u9fff]+/))if(w)grams.push(w);
@@ -75,9 +77,9 @@ function render(q){
   if(q.trim()){const qv=embed(q);rows=data.items.map((it,i)=>({it,score:data.vectors[i].reduce((s,x,j)=>s+(x/127)*qv[j],0)}))
     .sort((a,b)=>b.score-a.score);}
   document.getElementById("list").innerHTML=rows.map(({it,score})=>
-    '<div class="card"><span class="kind">'+it.kind+'</span><span class="lic">'+it.license+'</span>'+
-    (q.trim()?'<span class="score">'+score.toFixed(3)+'</span>':'')+
-    '<div style="margin-top:8px"><a href="'+it.url+'">'+it.title+'</a></div><p>'+it.desc+'</p></div>').join("");
+    '<div class="card"><span class="kind">'+esc(it.kind)+'</span><span class="lic">'+esc(it.license)+'</span>'+
+    (q.trim()?'<span class="score">'+esc(score.toFixed(3))+'</span>':'')+
+    '<div style="margin-top:8px"><a href="'+esc(safeUrl(it.url))+'">'+esc(it.title)+'</a></div><p>'+esc(it.desc)+'</p></div>').join("");
 }
 document.getElementById("q").addEventListener("input",e=>data&&render(e.target.value));
 </script></main></body></html>`;

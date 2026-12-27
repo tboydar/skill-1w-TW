@@ -1,9 +1,29 @@
 {
   "name": "skill-1w-tw",
+  "version": "0.1.0",
   "private": true,
+  "description": "台灣在地化 Agent Skills 索引與精選庫：授權可驗證、繁中用語、可在瀏覽器端語意搜尋的靜態索引。",
+  "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tboydar/skill-1w-TW.git"
+  },
+  "homepage": "https://tboydar.github.io/skill-1w-TW/",
+  "bugs": {
+    "url": "https://github.com/tboydar/skill-1w-TW/issues"
+  },
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "traditional-chinese",
+    "taiwan",
+    "zh-tw",
+    "ai-agents"
+  ],
   "scripts": {
     "build": "bun web/build.ts",
-    "serve": "bunx serve web/dist"
+    "serve": "bunx serve web/dist",
+    "validate": "python3 scripts/validate.py"
   }
 }
